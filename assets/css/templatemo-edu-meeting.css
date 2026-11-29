@@ -67,7 +67,6 @@ Table of contents
 .btn-glass--red    { --glass-tint: rgba(161, 44, 47, .75); }
 .btn-glass--yellow { --glass-tint: rgba(245, 164, 37, .75); }
 .btn-glass--dark   { --glass-tint: rgba(23, 56, 74, .65); }
---------------------------------------------- */
 /* 
 ---------------------------------------------
 font & reset css
@@ -2457,4 +2456,100 @@ body.is-loading { overflow: hidden; }   /* no scrolling behind it */
 @keyframes shadow {
   0%   { background-position: -98% 0; }
   100% { background-position: 102% 0; }
+}
+
+/* ===== MOBILE FIXES ===== */
+
+/* links inside glass buttons were turning blue */
+.btn-glass a,
+.btn-glass a:hover {
+  color: #fff !important;
+}
+
+/* "request an announcement" link inside the menu: phones only */
+header.header-area .main-nav .nav li.mobile-only {
+  display: none;
+}
+
+@media (max-width: 992px) {
+  /* iOS ignores fixed backgrounds */
+  section.upcoming-meetings,
+  section.apply-now,
+  section.our-courses,
+  section.our-facts,
+  section.contact-us,
+  section.meetings-page {
+    background-attachment: scroll;
+  }
+
+  /* services cards in normal flow so they don't overlap the next section */
+  .services {
+    position: relative;
+    margin-top: 0;
+    padding: 40px 0;
+  }
+
+  section.upcoming-meetings {
+    padding-top: 60px;
+  }
+}
+
+@media (max-width: 767px) {
+  /* header: one-line logo, no overflowing button */
+  header.header-area .main-nav .logo {
+    white-space: nowrap;
+    font-size: 15px;
+    gap: 8px;
+  }
+
+  header.header-area .main-nav .logo .logo-mark {
+    width: 26px;
+    height: 26px;
+  }
+
+  header.header-area .main-nav .nav-actions {
+    display: none;
+  }
+
+  header.header-area .main-nav .nav li.mobile-only {
+    display: block;
+  }
+
+  /* tighter spacing on small screens */
+  .accordions {
+    padding: 20px;
+  }
+
+  .accordion-head {
+    font-size: 16px;
+    padding: 14px;
+  }
+
+  section.apply-now {
+    padding: 80px 0;
+  }
+
+  section.apply-now .item,
+  section.upcoming-meetings .categories {
+    padding: 24px;
+  }
+
+  section.our-courses {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+
+  section.our-facts {
+    padding: 80px 0;
+  }
+
+  section.our-facts h2 {
+    font-size: 26px;
+    line-height: 36px;
+    margin-bottom: 30px;
+  }
+
+  .footer {
+    margin-top: 60px;
+  }
 }
