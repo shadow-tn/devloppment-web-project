@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="Template Mo">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/images/logo-restyle-white.png?v=2">
+
+    <title>Education - List of Meetings</title>
+    <style>
+      form{
+        background-image: url("assets/images/liquid glass white.jfif");
+      }
+      #blocinp{
+        border: none;
+        outline: none;
+        border-radius: 15px;
+        padding: 1em;
+        background-color: #ccc;
+        box-shadow: inset 2px 5px 10px rgba(0,0,0,0.3);
+        transition: 300ms ease-in-out;
+      }
+      #blocinp:focus{
+        background-color: white;
+        transform: scale(1.05);
+        box-shadow: 13px 13px 100px #969696,
+                  -13px -13px 100px #ffffff;
+      }
+    </style>
+    <!-- Bootstrap core CSS -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" href="assets/css/fontawesome.css">
+    <link rel="stylesheet" href="assets/css/templatemo-edu-meeting.css">
+    <link rel="stylesheet" href="assets/css/owl.css">
+    <link rel="stylesheet" href="assets/css/lightbox.css">
+    <style>
+      section.heading-page.request-hero {
+        background-image:
+          linear-gradient(rgba(18, 38, 54, 0.58), rgba(18, 38, 54, 0.68)),
+          url("assets/images/request.png");
+      }
+      .radio-group-wrap {
+        margin-bottom: 24px;
+      }
+
+      .radio-input {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .radio-input * {
+        box-sizing: border-box;
+        padding: 0;
+        margin: 0;
+      }
+
+      section.contact-us #contact .radio-input label.label {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 16px;
+        height: 44px;
+        cursor: pointer;
+        position: relative;
+        border-radius: 14px;
+        border: 1.5px solid rgba(23, 56, 74, 0.18);
+        background: rgba(255, 255, 255, 0.72);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        box-shadow: 0 4px 12px rgba(23, 56, 74, 0.08);
+        transition: all 0.25s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      }
+
+      section.contact-us #contact .radio-input label.label:hover {
+        background: rgba(23, 56, 74, 0.09);
+        border-color: rgba(23, 56, 74, 0.4);
+        transform: translateY(-1px);
+      }
+
+      section.contact-us #contact .radio-input label.label:has(input:checked) {
+        background: rgba(23, 56, 74, 0.9);
+        border-color: #17384a;
+        box-shadow: 0 8px 20px rgba(23, 56, 74, 0.25);
+      }
+
+      section.contact-us #contact .radio-input .label .text {
+        color: #1f272b;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1;
+        white-space: nowrap;
+        transition: color 0.2s ease;
+      }
+
+      section.contact-us #contact .radio-input .label:has(input:checked) .text {
+        color: #fff;
+      }
+
+      section.contact-us #contact .radio-input .label input[type="radio"] {
+        width: 17px;
+        height: 17px;
+        min-width: 17px;
+        padding: 0;
+        margin: 0;
+        flex-shrink: 0;
+        border-radius: 50%;
+        border: 1.5px solid rgba(23, 56, 74, 0.35);
+        background-color: rgba(255, 255, 255, 0.9);
+        appearance: none;
+        -webkit-appearance: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        box-shadow: none;
+      }
+
+      section.contact-us #contact .radio-input .label input[type="radio"]:checked {
+        background-color: #a12c2f;
+        border-color: #a12c2f;
+        animation: radio-pulse 0.7s forwards;
+      }
+
+      section.contact-us #contact .radio-input .label input[type="radio"]::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        transition: all 0.15s cubic-bezier(0.165, 0.84, 0.44, 1);
+        background-color: #fff;
+        transform: scale(0);
+      }
+
+      section.contact-us #contact .radio-input .label input[type="radio"]:checked::before {
+        transform: scale(1);
+      }
+
+      @keyframes radio-pulse {
+        0% {
+          box-shadow: 0 0 0 0 rgba(161, 44, 47, 0.45);
+        }
+        70% {
+          box-shadow: 0 0 0 8px rgba(161, 44, 47, 0);
+        }
+        100% {
+          box-shadow: 0 0 0 0 rgba(161, 44, 47, 0);
+        }
+      
+      }
+      section.contact-us .right-info ul li {
+        display: block;
+        width: 100%;
+      }
+
+      section.contact-us .right-info ul li span {
+        overflow-wrap: anywhere;   /* lets the long email break instead of overflowing */
+      }
+
+      @media (max-width: 767px) {
+        section.contact-us .right-info {
+          padding: 25px;
+        }
+        section.contact-us .right-info ul li span {
+          font-size: 15px;
+        }
+      }
+    </style>
+<!--
+
+TemplateMo 569 Edu Meeting
+
+https://templatemo.com/tm-569-edu-meeting
+
+-->
+  </head>
+
+<body>
+  <div class="preloader">
+    <div class="loader">
+      <div class="text"><span>Loading</span></div>
+      <div class="text"><span>Loading</span></div>
+      <div class="text"><span>Loading</span></div>
+      <div class="text"><span>Loading</span></div>
+      <div class="text"><span>Loading</span></div>
+      <div class="text"><span>Loading</span></div>
+      <div class="text"><span>Loading</span></div>
+      <div class="text"><span>Loading</span></div>
+      <div class="text"><span>Loading</span></div>
+      <div class="line"></div>
+    </div>
+  </div>
+  <script src="assets/js/loading.js"></script>
+  <!-- ***** Header Area Start ***** -->
+  <!-- ***** Header Area Start ***** -->
+  <header class="header-area header-sticky">
+      <div class="container">
+          <div class="row">
+              <div class="col-12">
+                  <nav class="main-nav">
+                      <!-- ***** Logo Start ***** -->
+                      <a href="index.html" class="logo">
+                          <svg class="logo-mark" viewBox="0 0 800 600" aria-hidden="true">
+                          <g fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M175 318 V165 H205 V135 H235 V165 H265 V135 H295 V165 H325 V318"/>
+                            <path d="M70 290 Q165 275 250 330 Q335 275 430 290 V430 Q335 415 250 465 Q165 415 70 430 Z"/>
+                            <path d="M250 330 V465"/>
+                            <path d="M455 478 Q500 442 550 478 T650 478 T740 470"/>
+                            <path d="M430 530 Q480 498 530 530 T630 530 T720 522"/>
+                          </g>
+                          <g fill="currentColor">
+                            <rect x="202" y="210" width="26" height="58" rx="8"/>
+                            <rect x="272" y="210" width="26" height="58" rx="8"/>
+                            <path d="M500 60 Q640 190 612 395 Q505 320 500 60 Z"/>
+                            <path d="M552 78 Q665 215 650 392 Q690 235 552 78 Z" opacity="0.92"/>
+                            <path d="M470 405 Q560 385 700 405 Q650 445 545 438 Q500 432 470 405 Z"/>
+                            <path d="M720 50 Q730 112 792 122 Q730 132 720 194 Q710 132 648 122 Q710 112 720 50 Z"/>
+                            <path d="M655 40 Q658 56 674 59 Q658 62 655 78 Q652 62 636 59 Q652 56 655 40 Z"/>
+                          </g>
+                        </svg>
+                          <span>STUDENT HUB ISETKL</span>
+                      </a>
+                      <span class="nav-divider" aria-hidden="true"></span>
+                      <!-- ***** Logo End ***** -->
+                      <!-- ***** Menu Start ***** -->
+                      <ul class="nav">
+                          <li><a href="index.html">Home</a></li>
+                          <li><a href="meetings.html">News</a></li>
+                          <li><a href="events.html">Events</a></li>
+                          <li class="has-sub">
+                              <a href="javascript:void(0)">time tables</a>
+                              <ul class="sub-menu">
+                                  <li><a href="studytm.html">study time table</a></li>
+                                  <li><a href="examcl.html">exams callender</a></li>
+                              </ul>
+                          </li>
+                          <li><a href="helpfull.html">help full tools</a></li> 
+                      </ul>        
+                      <div class="nav-actions">
+                          
+                          <a href="request.html" class="btn-glass btn-glass--dark">request an announcement</a>
+                      </div>
+                      <a class='menu-trigger'>
+                          <span>Menu</span>
+                      </a>
+                      <!-- ***** Menu End ***** -->
+                  </nav>
+              </div>
+          </div>
+      </div>
+  </header>
+  <!-- ***** Header Area End ***** -->
+
+  <section class="heading-page header-text request-hero" id="top">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <h2>Request an Announcement</h2>
+          <h6>Have a club event, campus notice, study session, or useful student tip to share with ISET de Kélibia? Fill out the form below to submit a request to add it to the site.</h6>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <section class="contact-us" id="contact">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-9 align-self-center">
+          <div class="row">
+            <div class="col-lg-12">
+              <form id="contact" action="success.html" method="post" >
+                <div class="row">
+                  <div class="col-lg-12">
+                    <h2>Let's get in touch</h2>
+                  </div>
+                  <div class="col-lg-4">
+                    <fieldset>
+                      <input id="blocinp"  name="name" type="text" id="name" placeholder="YOURNAME...*" required="">
+                    </fieldset>
+                  </div>
+                  <div class="col-lg-4">
+                    <fieldset>
+                    <input id="blocinp" name="email" type="text" id="email" pattern="[^ @]*@[^ @]*" placeholder="YOUR EMAIL..." required="">
+                  </fieldset>
+                  </div>
+                  <div class="col-lg-4">
+                    <fieldset>
+                      <input id="blocinp" name="subject" type="text" id="subject" placeholder="SUBJECT...*" required="">
+                    </fieldset>
+                  </div>
+                  <div class="col-lg-12 radio-group-wrap">
+                    <div class="radio-input">
+                      <label class="label">
+                        <input type="radio" id="value-1" checked name="value-radio" value="news" />
+                        <p class="text">News</p>
+                      </label>
+                      <label class="label">
+                        <input type="radio" id="value-2" name="value-radio" value="events" />
+                        <p class="text">Events</p>
+                      </label>
+                      <label class="label">
+                        <input type="radio" id="value-3" name="value-radio" value="time-table" />
+                        <p class="text">Time Table</p>
+                      </label>
+                      <label class="label">
+                        <input type="radio" id="value-4" name="value-radio" value="helpful-tools" />
+                        <p class="text">Helpful Tools</p>
+                      </label>
+                      <label class="label">
+                        <input type="radio" id="value-5" name="value-radio" value="feedback" />
+                        <p class="text">Feedback</p>
+                      </label>
+                    </div>
+                  </div>
+                  <div class="col-lg-12">
+                    <fieldset>
+                      <textarea id="blocinp" name="message" type="text" class="form-control" id="message" placeholder="YOUR MESSAGE..." required=""></textarea>
+                    </fieldset>
+                  </div>
+                  <div class="col-lg-12">
+                    <fieldset>
+                      <button type="submit" id="form-submit" class="btn-glass btn-glass--dark">SEND REQUEST NOW</button>
+                    </fieldset>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-3" id="rinfo">
+          <div class="right-info" id="rinfo">
+            <ul>
+              <li>
+                <h6>IMPORTANT</h6>
+                <span>this page was created for an exam project</span>
+              </li>
+              <li>
+                <h6>FEEDBACK</h6>
+                <span>if you are having a problem or have an improve write it</span>
+              </li>
+              <li>
+                <h6>IF KNOW SOMTHING NEW</h6>
+                <span>if you have somthing new about the uni recammend it</span>
+              </li>
+              <li>
+                <h6>MAYBE YOU KNOW SOMTHING</h6>
+                <span>you can also recommend a tools for students</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <p>Copyright © 2022 Edu Meeting Co., Ltd. All Rights Reserved. 
+          <br>
+          Design: <a href="https://templatemo.com" target="_parent" title="free css templates">TemplateMo</a>
+          <br>
+          Distibuted By: <a href="https://themewagon.com" target="_blank" title="Build Better UI, Faster">ThemeWagon</a>
+        </p>
+    </div>
+
+  <!-- Scripts -->
+  <!-- Bootstrap core JavaScript -->
+    <script src="vendor/jquery/jquery.min.js"></script>
+    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script src="assets/js/isotope.min.js"></script>
+    <script src="assets/js/owl-carousel.js"></script>
+    <script src="assets/js/lightbox.js"></script>
+    <script src="assets/js/tabs.js"></script>
+    <script src="assets/js/isotope.js"></script>
+    <script src="assets/js/video.js"></script>
+    <script src="assets/js/slick-slider.js"></script>
+    <script src="assets/js/custom.js"></script>
+    <script>
+        //according to loftblog tut
+        $('.nav li:first').addClass('active');
+
+        var showSection = function showSection(section, isAnimate) {
+          var
+          direction = section.replace(/#/, ''),
+          reqSection = $('.section').filter('[data-section="' + direction + '"]'),
+          reqSectionPos = reqSection.offset().top - 0;
+
+          if (isAnimate) {
+            $('body, html').animate({
+              scrollTop: reqSectionPos },
+            800);
+          } else {
+            $('body, html').scrollTop(reqSectionPos);
+          }
+
+        };
+
+        var checkSection = function checkSection() {
+          $('.section').each(function () {
+            var
+            $this = $(this),
+            topEdge = $this.offset().top - 80,
+            bottomEdge = topEdge + $this.height(),
+            wScroll = $(window).scrollTop();
+            if (topEdge < wScroll && bottomEdge > wScroll) {
+              var
+              currentId = $this.data('section'),
+              reqLink = $('a').filter('[href*=\\#' + currentId + ']');
+              reqLink.closest('li').addClass('active').
+              siblings().removeClass('active');
+            }
+          });
+        };
+
+        $('.main-menu, .responsive-menu, .scroll-to-section').on('click', 'a', function (e) {
+          e.preventDefault();
+          showSection($(this).attr('href'), true);
+        });
+
+        $(window).scroll(function () {
+          checkSection();
+        });
+    </script>
+</body>
+
+
+  </body>
+
+</html>

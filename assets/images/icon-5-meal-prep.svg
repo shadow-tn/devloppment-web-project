@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- hides the box lines where the coin overlaps it -->
+    <mask id="coin-gap" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <rect width="1024" height="1024" fill="#fff"/>
+      <circle cx="690" cy="320" r="120" fill="#000"/>
+    </mask>
+  </defs>
+
+  <g fill="none" stroke="#1e3a5d" stroke-linecap="round" stroke-linejoin="round">
+    <!-- outer circle -->
+    <circle cx="512" cy="512" r="499" stroke-width="26"/>
+
+    <!-- icon artwork, scaled up and centred in the circle -->
+    <g transform="translate(512 512) scale(1.22) translate(-470 -455)" stroke-width="15">
+      <!-- meal-prep box, seen from above -->
+      <g mask="url(#coin-gap)">
+        <rect x="150" y="330" width="470" height="360" rx="55"/>
+        <rect x="185" y="365" width="400" height="290" rx="35"/>
+        <path d="M410 365 V655"/>
+        <path d="M410 510 H585"/>
+
+        <!-- broccoli -->
+        <path d="M232 520 A38 38 0 0 1 238 446 A46 46 0 0 1 322 432 A38 38 0 0 1 362 520 Q297 548 232 520 Z"/>
+        <path d="M282 540 L270 610 Q297 630 324 610 L312 540"/>
+
+        <!-- fried egg -->
+        <path d="M447 440 C440 398 482 382 510 396 C545 382 578 410 562 442 C576 474 536 492 506 480 C470 492 436 472 447 440 Z"/>
+        <circle cx="506" cy="436" r="16"/>
+
+        <!-- beans -->
+        <circle cx="462" cy="582" r="15"/>
+        <circle cx="512" cy="566" r="15"/>
+        <circle cx="540" cy="617" r="15"/>
+      </g>
+
+      <!-- coin -->
+      <circle cx="690" cy="320" r="100"/>
+      <circle cx="690" cy="320" r="70"/>
+      <path d="M720 290 C720 262 668 262 668 290 C668 318 720 322 720 350 C720 378 668 378 668 350"/>
+      <path d="M694 262 V378"/>
+    </g>
+  </g>
+</svg>

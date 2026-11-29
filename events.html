@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="Free apps and sites that make student life easier: what each one does, what it costs and where to start.">
+    <meta name="author" content="Template Mo">
+    <link href="https://fonts.googleapis.com/css?family=Poppins:100,200,300,400,500,600,700,800,900" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/images/logo-restyle-white.png?v=2">
+    <title>Helpful Tools - STUDENT HUB ISETKL</title>
+    <link rel="icon" type="image/png" href="assets/images/logo-restyle-white.png?v=2">
+
+    <!--
+      VIEW SWITCH
+      This one file has two layouts:
+        full    = horizontal cards (photo left, details right) -> helpfull.html
+        compact = small vertical cards, less text            -> when loaded inside an <iframe> (index page)
+      Force one with ?view=full or ?view=compact. Runs before the page paints so nothing flickers.
+    -->
+    <script>
+      (function () {
+        var view = null, inFrame = false;
+        try { view = new URLSearchParams(location.search).get('view'); } catch (e) {}
+        try { inFrame = window.self !== window.top; } catch (e) { inFrame = true; }
+        var compact = view === 'compact' || (view !== 'full' && inFrame);
+        document.documentElement.className += ' ' + (compact ? 'view-compact' : 'view-full');
+      })();
+    </script>
+
+    <!-- Bootstrap core CSS -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Additional CSS Files -->
+    <link rel="stylesheet" href="assets/css/fontawesome.css">
+    <link rel="stylesheet" href="assets/css/templatemo-edu-meeting.css">
+    <link rel="stylesheet" href="assets/css/owl.css">
+    <link rel="stylesheet" href="assets/css/lightbox.css">
+
+    <style>
+      /* ---------- shared ---------- */
+      .tools-wrap {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      /* filter buttons: centred, they use the template's .btn-glass style */
+      .tools-filter {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin: 0 0 34px;
+      }
+      /* selected filter: brighter glass, no red */
+      .tools-filter .btn-glass[aria-pressed="true"] {
+        --glass-tint: rgba(255, 255, 255, .38);
+        border-color: rgba(255, 255, 255, .8);
+      }
+      .tools-filter .btn-glass[aria-pressed="true"]:hover {
+        background: rgba(255, 255, 255, .45);
+      }
+      .tools-filter .btn-glass:focus-visible,
+      .tool-title a:focus-visible::after {
+        outline: 3px solid #f5a425;
+        outline-offset: 2px;
+      }
+
+      .tools-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 22px;
+      }
+      .tools-list > li[hidden] { display: none; }
+
+      .tool {
+        position: relative;
+        height: 100%;
+        display: grid;
+        background: #fff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
+        transition: box-shadow .25s ease;
+      }
+      .tool:hover { box-shadow: 0 14px 38px rgba(0, 0, 0, .3); }
+
+      /* whole card is clickable through the title link */
+      .tool-title a::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 20px;
+        z-index: 2;
+      }
+      .tool-title { margin: 0; }
+      .tool-title a {
+        color: #1f272b;
+        font-weight: 600;
+        transition: color .2s ease;
+      }
+      .tool:hover .tool-title a { color: #a12c2f; }
+
+      /* photo area: brand colour + letter show until/unless the image loads */
+      .tool-thumb {
+        position: relative;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+        overflow: hidden;
+      }
+      .tool-thumb .mono {
+        font-size: 64px;
+        font-weight: 700;
+        line-height: 1;
+        color: rgba(255, 255, 255, .92);
+      }
+      .tool-thumb img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .tool-price {
+        position: absolute;
+        left: 16px;
+        top: 16px;
+        z-index: 1;
+        font-size: 13px;
+        font-weight: 600;
+        color: #1f272b;
+        background: rgba(250, 250, 250, .92);
+        padding: 5px 11px;
+        border-radius: 10px;
+      }
+
+      .tool-body { display: flex; flex-direction: column; }
+      .tool-chip {
+        align-self: flex-start;
+        font-size: 12px;
+        font-weight: 600;
+        color: #a12c2f;
+        background: rgba(161, 44, 47, .08);
+        padding: 4px 12px;
+        border-radius: 999px;
+      }
+      .tool-desc, .tool-short {
+        margin: 0;
+        color: #5a6268;
+      }
+
+      .tool-foot {
+        margin-top: auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px 24px;
+        padding-top: 16px;
+        border-top: 1px solid #eee;
+      }
+      .tool-meta {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 22px;
+      }
+      .tool-meta li {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 13px;
+        color: #5a6268;
+      }
+      .tool-meta .ic {
+        width: 16px;
+        height: 16px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* "Open ..." buttons: template's navy glass, a bit more opaque so it reads on the white card */
+      .tool-cta {
+        --glass-tint: rgba(23, 56, 74, .92);
+        font-size: 13px;
+        padding: 10px 24px;
+      }
+      .tool:hover .tool-cta { transform: translateY(-2px); }
+
+      /* ---------- FULL view: horizontal cards ---------- */
+      html.view-full .tools-section {
+        background:
+          linear-gradient(rgba(18, 38, 54, .35), rgba(18, 38, 54, .45)),
+          url("assets/images/Gemini_Generated_Image_l13u6vl13u6vl13u.jpg") center / cover fixed no-repeat,
+          #1f272b;
+        padding: 70px 0 100px;
+      }
+      html.view-full .tools-list { grid-template-columns: 1fr; }
+      html.view-full .tool { grid-template-columns: 300px 1fr; }
+      html.view-full .tool-thumb { min-height: 230px; }
+      html.view-full .tool-price,
+      html.view-full .tool-short { display: none; }
+      html.view-full .tool-body { padding: 28px 32px; gap: 10px; }
+      html.view-full .tool-title { font-size: 22px; line-height: 1.3; }
+      html.view-full .tool-desc {
+        font-size: 14px;
+        line-height: 1.7;
+        max-width: 68ch;
+      }
+
+      @media (max-width: 700px) {
+        html.view-full .tool { grid-template-columns: 1fr; }
+        html.view-full .tool-thumb { min-height: 0; aspect-ratio: 16 / 9; }
+        html.view-full .tool-body { padding: 22px 22px 24px; }
+      }
+
+      /* ---------- COMPACT view: used inside the index iframe ---------- */
+      html.view-compact,
+      html.view-compact body { background: transparent !important; }
+      html.view-compact .chrome,
+      html.view-compact .tools-filter,
+      html.view-compact .tool-chip,
+      html.view-compact .tool-desc,
+      html.view-compact .tool-foot { display: none !important; }
+      html.view-compact body { overflow: hidden; }
+      html.view-compact .tools-wrap { padding: 4px 15px 8px; }
+      html.view-compact .tools-list {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      }
+      html.view-compact .tool { grid-template-columns: 1fr; }
+      html.view-compact .tool-thumb { aspect-ratio: 16 / 10; }
+      html.view-compact .tool-body { padding: 18px 20px 22px; gap: 6px; }
+      html.view-compact .tool-title { font-size: 17px; line-height: 1.3; }
+      html.view-compact .tool-short { font-size: 13px; line-height: 1.55; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .tool, .tool-title a, .tool-cta, .tools-filter .btn-glass { transition: none; }
+      }
+    </style>
+<!--
+
+TemplateMo 569 Edu Meeting
+
+https://templatemo.com/tm-569-edu-meeting
+
+-->
+  </head>
+
+<body>
+
+  <!-- icons used in the cards -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+  </svg>
+
+
+    <div class="preloader">
+    <div class="loader">
+      <div class="text"><span>Loading</span></div>
+      <div class="text"><span>Loading</span></div>
+      <div class="text"><span>Loading</span></div>
+      <div class="text"><span>Loading</span></div>
+      <div class="text"><span>Loading</span></div>
+      <div class="text"><span>Loading</span></div>
+      <div class="text"><span>Loading</span></div>
+      <div class="text"><span>Loading</span></div>
+      <div class="text"><span>Loading</span></div>
+      <div class="line"></div>
+    </div>
+  </div>
+  <script src="assets/js/loading.js"></script>
+  <!-- ***** Header Area Start ***** -->
+  <!-- ***** Header Area Start ***** -->
+  <header class="header-area header-sticky">
+      <div class="container">
+          <div class="row">
+              <div class="col-12">
+                  <nav class="main-nav">
+                      <!-- ***** Logo Start ***** -->
+                      <a href="index.html" class="logo">
+                          <svg class="logo-mark" viewBox="0 0 800 600" aria-hidden="true">
+                          <g fill="none" stroke="currentColor" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M175 318 V165 H205 V135 H235 V165 H265 V135 H295 V165 H325 V318"/>
+                            <path d="M70 290 Q165 275 250 330 Q335 275 430 290 V430 Q335 415 250 465 Q165 415 70 430 Z"/>
+                            <path d="M250 330 V465"/>
+                            <path d="M455 478 Q500 442 550 478 T650 478 T740 470"/>
+                            <path d="M430 530 Q480 498 530 530 T630 530 T720 522"/>
+                          </g>
+                          <g fill="currentColor">
+                            <rect x="202" y="210" width="26" height="58" rx="8"/>
+                            <rect x="272" y="210" width="26" height="58" rx="8"/>
+                            <path d="M500 60 Q640 190 612 395 Q505 320 500 60 Z"/>
+                            <path d="M552 78 Q665 215 650 392 Q690 235 552 78 Z" opacity="0.92"/>
+                            <path d="M470 405 Q560 385 700 405 Q650 445 545 438 Q500 432 470 405 Z"/>
+                            <path d="M720 50 Q730 112 792 122 Q730 132 720 194 Q710 132 648 122 Q710 112 720 50 Z"/>
+                            <path d="M655 40 Q658 56 674 59 Q658 62 655 78 Q652 62 636 59 Q652 56 655 40 Z"/>
+                          </g>
+                        </svg>
+                          <span>STUDENT HUB ISETKL</span>
+                      </a>
+                      <span class="nav-divider" aria-hidden="true"></span>
+                      <!-- ***** Logo End ***** -->
+                      <!-- ***** Menu Start ***** -->
+                      <ul class="nav">
+                          <li class="scroll-to-section"><a href="index.html" >Home</a></li>
+                          <li><a href="meetings.html">News</a></li>
+                          <li class="scroll-to-section"><a href="events.html" class="active">Events</a></li>
+                          <li class="has-sub">
+                              <a href="javascript:void(0)">time tables</a>
+                              <ul class="sub-menu">
+                                  <li><a href="studytm.html" >study time table</a></li>
+                                  <li><a href="examcl.html">exams callender</a></li>
+                              </ul>
+                          </li>
+                          <li class="scroll-to-section"><a href="helpfull.html" >help full tools</a></li> 
+                      </ul>        
+                      <div class="nav-actions">
+                          <a href="request.html" class="btn-glass btn-glass--dark">request an announcement</a>
+                      </div>
+                      <a class='menu-trigger'>
+                          <span>Menu</span>
+                      </a>
+                      <!-- ***** Menu End ***** -->
+                  </nav>
+              </div>
+          </div>
+      </div>
+  </header>
+  <!-- ***** Header Area End ***** -->
+
+  <section class="heading-page header-text chrome" id="top">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <h2>CAMPUS EVENTS</h2>
+          <h6>UPCOMING CAMPUS EVENTS, WORKSHOPS AND CLUB ACTIVITIES AT ISETKL. CHECK DATES, DETAILS AND REGISTRATION LINKS IN ONE PLACE.</h6>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ***** Tools ***** -->
+  <section class="tools-section" id="tools">
+    <div class="tools-wrap">
+
+      <div class="tools-filter" role="group" aria-label="Filter events by status">
+        <button type="button" class="btn-glass btn-glass--dark" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="btn-glass btn-glass--dark" data-filter="soon" aria-pressed="false">Soon</button>
+        <button type="button" class="btn-glass btn-glass--dark" data-filter="happened" aria-pressed="false">Happened</button>
+      </div>
+
+      <!--
+        HOW TO ADD AN EVENT: copy one <li> block, then change
+          data-cat      -> soon | happened   (must match a button's data-filter)
+          style         -> --brand / --brand-dark (colours shown when there is no photo)
+          .mono         -> one letter
+          img src       -> your photo, e.g. assets/images/tools/canva.jpg
+          the texts and the link
+        The image is optional: if the file is missing, the coloured block with the letter stays.
+        When an event is over, just change its data-cat from "soon" to "happened".
+      -->
+      <ul class="tools-list">
+
+        <li data-cat="happened">
+          <article class="tool">
+            <div class="tool-thumb" style="--brand:#00a3ad;--brand-dark:#6a3fd0">
+              <span class="mono" aria-hidden="true">C</span>
+              <img src="assets/images/igexport-Df2fHi7sF0N.jpg" alt="" loading="lazy" onerror="this.remove()">
+              <span class="tool-price">Free plan</span>
+            </div>
+            <div class="tool-body">
+              <span class="tool-chip">entertainment &rsaquo; party</span>
+              <h3 class="tool-title"><a href="https://docs.google.com/forms/d/e/1FAIpQLScpS5rGTxkrFya_4_lKrgqQvhWfFAJSFQ69B3BzCpaNUA966g/viewform" target="_blank" rel="noopener">hidden face party</a></h3>
+              <p class="tool-desc">Get ready to dive into a world of elegance and mystery! Tunivisions Club ISET Kélibia invites you to the Hidden Face Event on November 18, 2026, from 4 PM to 12 AM at Beaux Art. Come experience an unforgettable evening filled with suspense and style under the Mafia Theme dress code—put on your best suits and most enigmatic masks and join the night!</p>
+              <p class="tool-short">Make posters, slides and CVs from ready templates.</p>
+              <div class="tool-foot">
+                <ul class="tool-meta">
+                  <li><svg class="ic"><use href="#i-tag"/></svg>20.00 dt</li>
+                  <li><svg class="ic"><use href="#i-screen"/></svg>Beaux Art,ISETKL campus</li>
+                </ul>
+                <span class="tool-cta btn-glass btn-glass--dark" aria-hidden="true">GET YOUR SEAT</span>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <li data-cat="happened">
+          <article class="tool">
+            <div class="tool-thumb" style="--brand:#2b3137;--brand-dark:#0d1117">
+              <span class="mono" aria-hidden="true">G</span>
+              <img src="assets/images/Introduction-to-Cloud-Computing.webp" alt="" loading="lazy" onerror="this.remove()">
+              <span class="tool-price">Free</span>
+            </div>
+            <div class="tool-body">
+              <span class="tool-chip">lessons &rsaquo; training</span>
+              <h3 class="tool-title"><a href="https://forms.gle/zSkmvToTY3S3BHZv7" target="_blank" rel="noopener">Cloud Computing Session</a></h3>
+              <p class="tool-desc">Presented by Ms. Kholod, an inspiring and dedicated instructor, this session will break down how the cloud works, explore the top industry certifications available, and explain why mastering cloud technologies is so important for your future career.</p>
+              <p class="tool-short">Save your code online and work on it with teammates.</p>
+              <div class="tool-foot">
+                <ul class="tool-meta">
+                  <li><svg class="ic"><use href="#i-tag"/></svg>Free</li>
+                  <li><svg class="ic"><use href="#i-screen"/></svg>bring a good base on the cloud Computing</li>
+                </ul>
+                <span class="tool-cta btn-glass btn-glass--dark" aria-hidden="true">GET YOUR SEAT</span>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <li data-cat="happened">
+          <article class="tool">
+            <div class="tool-thumb" style="--brand:#0a66c2;--brand-dark:#073b73">
+              <span class="mono" aria-hidden="true">in</span>
+              <img src="assets/images/system exp.jpeg" alt="" loading="lazy" onerror="this.remove()">
+              <span class="tool-price">Free</span>
+            </div>
+            <div class="tool-body">
+              <span class="tool-chip">lessons &rsaquo; training</span>
+              <h3 class="tool-title"><a href="https://docs.google.com/forms/d/e/1FAIpQLSc9xUGpg4B1Z_rRMzEyhigA7IRZ9L3axntxHg_Hwl4fVgqFGg/viewform" target="_blank" rel="noopener">From OS to Cloud</a></h3>
+              <p class="tool-desc"> Presented by Ms. Sameh Horri, this talk will explore the omnipresence of operating systems in modern companies and bridge the gap between classroom theory and real-world professional practice.</p>
+              <p class="tool-short">Build your profile and find an internship (stage).</p>
+              <div class="tool-foot">
+                <ul class="tool-meta">
+                  <li><svg class="ic"><use href="#i-tag"/></svg>Free</li>
+                  <li><svg class="ic"><use href="#i-screen"/></svg>basic introduction</li>
+                </ul>
+                <span class="tool-cta btn-glass btn-glass--dark" aria-hidden="true">GET YOUR SEAT</span>
+              </div>
+            </div>
+          </article>
+        </li>
+
+        <li data-cat="happened">
+        <article class="tool">
+          <div class="tool-thumb" style="--brand:#1d3587;--brand-dark:#0b132b">
+            <span class="mono" aria-hidden="true">AR</span>
+            <img src="assets/images/robotic.webp" alt="Formation Capteurs Arduino" loading="lazy" onerror="this.remove()">
+            <span class="tool-price">Free</span>
+          </div>
+          <div class="tool-body">
+            <span class="tool-chip">lessons &rsaquo; IOT and robotics</span>
+            <h3 class="tool-title"><a href="https://sensors-training-web-73nm.bolt.host/" target="_blank" rel="noopener">Arduino Sensors</a></h3>
+            <p class="tool-desc">Organized by Club AIoT &amp; Robotique at ISET Kélibia, this certified training explores how Arduino sensors work alongside their underlying physical principles—covering Ultrasonic HC-SR04, DHT11, LDR, PIR, MQ Gas, and MPU6050.</p>
+            <p class="tool-short">Learn how Arduino sensors work &amp; their physical principles.</p>
+            <div class="tool-foot">
+              <ul class="tool-meta">
+                <li><svg class="ic"><use href="#i-tag"/></svg>Free &amp; certified</li>
+                <li><svg class="ic"><use href="#i-screen"/></svg>Wed 18/11 • 14:00</li>
+                <li><svg class="ic"><use href="#i-check"/></svg>Limited seats</li>
+              </ul>
+              <span class="tool-cta btn-glass btn-glass--dark" aria-hidden="true">GET YOUR SEAT</span>
+            </div>
+          </div>
+        </article>
+      </li>
+
+        <li data-cat="soon">
+  <article class="tool">
+    <div class="tool-thumb" style="--brand:#6c5ce7;--brand-dark:#0b0f29">
+      <span class="mono" aria-hidden="true">MD</span>
+      <img src="assets/images/mobileintro.jpg" alt="Introduction to Mobile Development" loading="lazy" onerror="this.remove()">
+      <span class="tool-price">Free</span>
+    </div>
+    <div class="tool-body">
+      <span class="tool-chip">lessons &rsaquo; mobile development</span>
+      <h3 class="tool-title"><a href="https://docs.google.com/forms/d/e/1FAIpQLSenwcULylDtTxZ0ag_44Hk5ERsh6as0_1phke7MBAUAaPJwcw/viewform?usp=send_form" target="_blank" rel="noopener">Introduction to Mobile Development</a></h3>
+      <p class="tool-desc">Presented with IT House, this course takes you from Dart programming and OOP fundamentals to building responsive apps with Flutter, UI/UX design in Figma, navigation, form validation, and frontend/backend concepts.</p>
+      <p class="tool-short">Learn Dart, Flutter, and Figma UI/UX to turn ideas into mobile apps.</p>
+      <div class="tool-foot">
+        <ul class="tool-meta">
+          <li><svg class="ic"><use href="#i-tag"/></svg>Free</li>
+          <li><svg class="ic"><use href="#i-screen"/></svg>2 December • 20:00</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Dart &amp; Flutter</li>
+        </ul>
+        <span class="tool-cta btn-glass btn-glass--dark" aria-hidden="true">SIGN UP</span>
+      </div>
+    </div>
+  </article>
+</li>
+
+      </ul>
+    </div>
+  </section>
+  <!-- ***** Tools End ***** -->
+
+  <section class="contact-us chrome" id="contact">
+    <div class="footer">
+      <p>Copyright © 2022 Edu Meeting Co., Ltd. All Rights Reserved.
+          <br>
+          Design: <a href="https://templatemo.com" target="_parent" title="free css templates">TemplateMo</a>
+          <br>
+          Distibuted By: <a href="https://themewagon.com" target="_blank" title="Build Better UI, Faster">ThemeWagon</a>
+        </p>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="vendor/jquery/jquery.min.js"></script>
+  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+
+  <script src="assets/js/isotope.min.js"></script>
+  <script src="assets/js/owl-carousel.js"></script>
+  <script src="assets/js/lightbox.js"></script>
+  <script src="assets/js/tabs.js"></script>
+  <script src="assets/js/isotope.js"></script>
+  <script src="assets/js/video.js"></script>
+  <script src="assets/js/slick-slider.js"></script>
+  <script src="assets/js/custom.js"></script>
+
+  <script>
+    (function () {
+      /* status filter (full view): All / Soon / Happened */
+      var buttons = document.querySelectorAll('.tools-filter button');
+      var items = document.querySelectorAll('.tools-list > li');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var f = btn.getAttribute('data-filter');
+          buttons.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+          items.forEach(function (li) { li.hidden = !(f === 'all' || li.getAttribute('data-cat') === f); });
+        });
+      });
+
+      /* inside the index iframe: tell the parent how tall the cards are */
+      if (document.documentElement.classList.contains('view-compact')) {
+        var wrap = document.querySelector('.tools-wrap');
+        var send = function () {
+          try {
+            parent.postMessage({ type: 'tools-height', height: Math.ceil(wrap.offsetHeight) }, '*');
+          } catch (e) {}
+        };
+        window.addEventListener('load', send);
+        window.addEventListener('resize', send);
+        if (window.ResizeObserver) new ResizeObserver(send).observe(wrap);
+      }
+    })();
+  </script>
+</body>
+
+</html>
