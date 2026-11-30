@@ -120,7 +120,7 @@
         padding: 5px 11px;
         border-radius: 10px;
       }
-      .exam-zoom svg, .lb-btn svg {
+      .exam-zoom svg, .zv-btn svg {
         width: 16px;
         height: 16px;
         fill: none;
@@ -150,25 +150,28 @@
       .exam-sub { margin: 0; font-size: 13px; color: #5a6268; }
 
       /* ---------- zoom view ----------
+         NOTE: classes use the "zv-" prefix on purpose. The old "lb-nav / lb-prev / lb-next"
+         names collided with assets/css/lightbox.css (which makes .lb-nav 100% wide and
+         .lb-prev/.lb-next semi-transparent bars), causing the stretched strip across the image.
          Sits just below the site header (z-index 100), so the header stays visible. */
-      .lb {
+      .zv {
         position: fixed;
         inset: 0;
         z-index: 90;
         display: flex;
         flex-direction: column;
         padding-top: 104px;
-        background: rgba(10, 16, 22, .92);
+        background: rgba(10, 16, 22, .82);
         -webkit-backdrop-filter: blur(6px);
         backdrop-filter: blur(6px);
         opacity: 0;
         visibility: hidden;
         transition: opacity .25s ease, visibility .25s ease;
       }
-      .lb.open { opacity: 1; visibility: visible; }
-      body.lb-lock { overflow: hidden; }
+      .zv.open { opacity: 1; visibility: visible; }
+      body.zv-lock { overflow: hidden; }
 
-      .lb-bar {
+      .zv-bar {
         display: flex;
         align-items: center;
         gap: 14px;
@@ -178,8 +181,8 @@
         padding: 6px 15px 14px;
         color: #fff;
       }
-      .lb-head { flex: 1; min-width: 0; }
-      .lb-title {
+      .zv-head { flex: 1; min-width: 0; }
+      .zv-title {
         margin: 0;
         font-size: 20px;
         font-weight: 600;
@@ -188,8 +191,8 @@
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      .lb-sub { margin: 0; font-size: 13px; color: #c9d3db; }
-      .lb-btn {
+      .zv-sub { margin: 0; font-size: 13px; color: #c9d3db; }
+      .zv-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -202,22 +205,30 @@
         background: rgba(255, 255, 255, .14);
         color: #fff;
         font: 500 13px 'Poppins', sans-serif;
+        text-decoration: none;
         cursor: pointer;
         transition: background .2s ease;
       }
-      .lb-btn:hover { background: rgba(255, 255, 255, .28); color: #fff; }
-      .lb-btn:focus-visible { outline: 3px solid #f5a425; outline-offset: 2px; }
-      .lb-btn[hidden] { display: none; }
+      .zv-btn:hover { background: rgba(255, 255, 255, .28); color: #fff; }
+      .zv-btn:focus-visible { outline: 3px solid #f5a425; outline-offset: 2px; }
+      .zv-btn[hidden] { display: none; }
 
-      .lb-stage {
+      /* body wraps the scrolling stage so the arrows stay fixed while you scroll the image */
+      .zv-body {
         position: relative;
         flex: 1;
         min-height: 0;
+        display: flex;
+      }
+      .zv-stage {
+        flex: 1;
+        min-width: 0;
         overflow: auto;
         display: flex;
         padding: 0 15px 24px;
+        background: transparent;
       }
-      .lb-stage img {
+      .zv-stage img {
         margin: auto;
         max-width: 100%;
         max-height: 100%;
@@ -229,32 +240,41 @@
         transform: scale(.96);
         transition: transform .3s ease;
       }
-      .lb.open .lb-stage img { transform: scale(1); }
-      .lb-stage.full img {
+      .zv.open .zv-stage img { transform: scale(1); }
+      .zv-stage.full img {
         max-width: none;
         max-height: none;
         width: 190%;
         cursor: zoom-out;
       }
-      .lb-missing { margin: auto; color: #fff; text-align: center; font-size: 15px; }
+      .zv-missing { margin: auto; color: #fff; text-align: center; font-size: 15px; }
 
-      .lb-nav {
+      /* round arrow buttons, translucent, floating over the dimmed background */
+      .zv-nav {
         position: absolute;
         top: 50%;
         transform: translateY(-50%);
         z-index: 2;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        background: rgba(10, 16, 22, .55);
+        -webkit-backdrop-filter: blur(4px);
+        backdrop-filter: blur(4px);
       }
-      .lb-prev { left: 16px; }
-      .lb-next { right: 16px; }
+      .zv-nav:hover { background: rgba(10, 16, 22, .8); }
+      .zv-nav svg { width: 20px; height: 20px; }
+      .zv-prev { left: 16px; }
+      .zv-next { right: 16px; }
 
       @media (max-width: 767px) {
-        .lb { padding-top: 88px; }
-        .lb-title { font-size: 16px; }
-        .lb-btn .lb-label { display: none; }
-        .lb-nav { top: auto; bottom: 18px; transform: none; }
+        .zv { padding-top: 88px; }
+        .zv-title { font-size: 16px; }
+        .zv-btn .zv-label { display: none; }
+        .zv-nav { top: auto; bottom: 18px; transform: none; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .exam, .exam-thumb img, .lb, .lb-stage img { transition: none; }
+        .exam, .exam-thumb img, .zv, .zv-stage img { transition: none; }
       }
     </style>
 <!--
@@ -386,10 +406,10 @@ https://templatemo.com/tm-569-edu-meeting
 
         <li data-year="1">
           <article class="exam">
-            <button type="button" class="exam-open" data-title="1ère year — Exam timetable" data-sub="Semester 1 • 2026/2027">
+            <button type="button" class="exam-open" data-title="1ère year — study timetable" data-sub="Semester 1 • 2026/2027">
               <div class="exam-thumb" style="--brand:#00a3ad;--brand-dark:#6a3fd0">
                 <span class="mono" aria-hidden="true">1</span>
-                <img src="assets/images/" alt="1ère year exam timetable" loading="lazy" onerror="this.remove()">
+                <img src="assets/timetable/ti11.jpg" alt="1ère year study timetable" loading="lazy" onerror="this.remove()">
                 <span class="exam-zoom"><svg><use href="#i-zoom"/></svg>Click to zoom</span>
               </div>
               <div class="exam-body">
@@ -403,10 +423,10 @@ https://templatemo.com/tm-569-edu-meeting
 
         <li data-year="2">
           <article class="exam">
-            <button type="button" class="exam-open" data-title="2ème year — Exam timetable" data-sub="Semester 1 • 2026/2027">
+            <button type="button" class="exam-open" data-title="2ème year — study timetable" data-sub="Semester 1 • 2026/2027">
               <div class="exam-thumb" style="--brand:#1d3587;--brand-dark:#0b132b">
                 <span class="mono" aria-hidden="true">2</span>
-                <img src="assets/images/exams/2eme-year.jpg" alt="2ème year exam timetable" loading="lazy" onerror="this.remove()">
+                <img src="assets/timetable/di31.jpg" alt="2ème year study timetable" loading="lazy" onerror="this.remove()">
                 <span class="exam-zoom"><svg><use href="#i-zoom"/></svg>Click to zoom</span>
               </div>
               <div class="exam-body">
@@ -420,10 +440,10 @@ https://templatemo.com/tm-569-edu-meeting
 
         <li data-year="3">
           <article class="exam">
-            <button type="button" class="exam-open" data-title="3ème year — Exam timetable" data-sub="Semester 1 • 2026/2027">
+            <button type="button" class="exam-open" data-title="3ème year — study timetable" data-sub="Semester 1 • 2026/2027">
               <div class="exam-thumb" style="--brand:#a12c2f;--brand-dark:#3b0f12">
                 <span class="mono" aria-hidden="true">3</span>
-                <img src="assets/images/exams/3eme-year.jpg" alt="3ème year exam timetable" loading="lazy" onerror="this.remove()">
+                <img src="assets/timetable/mdw3.jpg" alt="3ème year study timetable" loading="lazy" onerror="this.remove()">
                 <span class="exam-zoom"><svg><use href="#i-zoom"/></svg>Click to zoom</span>
               </div>
               <div class="exam-body">
@@ -440,19 +460,20 @@ https://templatemo.com/tm-569-edu-meeting
   </section>
 
   <!-- ***** Zoom view ***** -->
-  <div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle" aria-hidden="true">
-    <div class="lb-bar">
-      <div class="lb-head">
-        <h3 class="lb-title" id="lbTitle"></h3>
-        <p class="lb-sub" id="lbSub"></p>
+  <div class="zv" id="zv" role="dialog" aria-modal="true" aria-labelledby="zvTitle" aria-hidden="true">
+    <div class="zv-bar">
+      <div class="zv-head">
+        <h3 class="zv-title" id="zvTitle"></h3>
+        <p class="zv-sub" id="zvSub"></p>
       </div>
-      <button type="button" class="lb-btn" id="lbZoom" aria-label="Toggle full size"><svg><use href="#i-zoom"/></svg><span class="lb-label">Full size</span></button>
-      <a class="lb-btn" id="lbDl" download aria-label="Download timetable"><svg><use href="#i-down"/></svg><span class="lb-label">Download</span></a>
-      <button type="button" class="lb-btn" id="lbClose" aria-label="Close"><svg><use href="#i-close"/></svg><span class="lb-label">Close</span></button>
+      <button type="button" class="zv-btn" id="zvZoom" aria-label="Toggle full size"><svg><use href="#i-zoom"/></svg><span class="zv-label">Full size</span></button>
+      <a class="zv-btn" id="zvDl" download aria-label="Download timetable"><svg><use href="#i-down"/></svg><span class="zv-label">Download</span></a>
+      <button type="button" class="zv-btn" id="zvClose" aria-label="Close"><svg><use href="#i-close"/></svg><span class="zv-label">Close</span></button>
     </div>
-    <div class="lb-stage" id="lbStage">
-      <button type="button" class="lb-btn lb-nav lb-prev" id="lbPrev" aria-label="Previous timetable"><svg><use href="#i-left"/></svg></button>
-      <button type="button" class="lb-btn lb-nav lb-next" id="lbNext" aria-label="Next timetable"><svg><use href="#i-right"/></svg></button>
+    <div class="zv-body" id="zvBody">
+      <div class="zv-stage" id="zvStage"></div>
+      <button type="button" class="zv-btn zv-nav zv-prev" id="zvPrev" aria-label="Previous timetable"><svg><use href="#i-left"/></svg></button>
+      <button type="button" class="zv-btn zv-nav zv-next" id="zvNext" aria-label="Next timetable"><svg><use href="#i-right"/></svg></button>
     </div>
   </div>
 
@@ -494,29 +515,30 @@ https://templatemo.com/tm-569-edu-meeting
       });
 
       /* ---- zoom view ---- */
-      var lb = document.getElementById('lb');
-      var stage = document.getElementById('lbStage');
-      var titleEl = document.getElementById('lbTitle');
-      var subEl = document.getElementById('lbSub');
-      var dl = document.getElementById('lbDl');
-      var zoomBtn = document.getElementById('lbZoom');
-      var prevBtn = document.getElementById('lbPrev');
-      var nextBtn = document.getElementById('lbNext');
+      var zv = document.getElementById('zv');
+      var zvBody = document.getElementById('zvBody');
+      var stage = document.getElementById('zvStage');
+      var titleEl = document.getElementById('zvTitle');
+      var subEl = document.getElementById('zvSub');
+      var dl = document.getElementById('zvDl');
+      var zoomBtn = document.getElementById('zvZoom');
+      var prevBtn = document.getElementById('zvPrev');
+      var nextBtn = document.getElementById('zvNext');
       var opener = null, index = 0, current = [];
 
       function visibleCards() {
-        return Array.prototype.filter.call(
-          document.querySelectorAll('.exams-list > li:not([hidden]) .exam-open'),
-          function () { return true; });
+        return Array.prototype.slice.call(
+          document.querySelectorAll('.exams-list > li:not([hidden]) .exam-open'));
       }
 
       function show(i) {
         index = (i + current.length) % current.length;
         var card = current[index];
         var photo = card.querySelector('img');
-        var old = stage.querySelector('img, .lb-missing');
+        var old = stage.querySelector('img, .zv-missing');
         if (old) old.remove();
         stage.classList.remove('full');
+        zoomBtn.querySelector('.zv-label').textContent = 'Full size';
         zoomBtn.hidden = false;
 
         titleEl.textContent = card.getAttribute('data-title');
@@ -532,7 +554,7 @@ https://templatemo.com/tm-569-edu-meeting
           dl.hidden = false;
         } else {
           var msg = document.createElement('p');
-          msg.className = 'lb-missing';
+          msg.className = 'zv-missing';
           msg.textContent = 'Timetable photo not added yet.';
           stage.appendChild(msg);
           dl.hidden = true;
@@ -544,7 +566,7 @@ https://templatemo.com/tm-569-edu-meeting
 
       function toggleFull() {
         var on = stage.classList.toggle('full');
-        zoomBtn.querySelector('.lb-label').textContent = on ? 'Fit screen' : 'Full size';
+        zoomBtn.querySelector('.zv-label').textContent = on ? 'Fit screen' : 'Full size';
         stage.scrollTop = 0; stage.scrollLeft = 0;
       }
 
@@ -552,31 +574,31 @@ https://templatemo.com/tm-569-edu-meeting
         opener = card;
         current = visibleCards();
         show(current.indexOf(card));
-        lb.classList.add('open');
-        lb.setAttribute('aria-hidden', 'false');
-        document.body.classList.add('lb-lock');
-        document.getElementById('lbClose').focus();
+        zv.classList.add('open');
+        zv.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('zv-lock');
+        document.getElementById('zvClose').focus();
       }
 
       function close() {
-        lb.classList.remove('open');
-        lb.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('lb-lock');
+        zv.classList.remove('open');
+        zv.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('zv-lock');
         if (opener) opener.focus();
       }
 
       document.querySelectorAll('.exam-open').forEach(function (card) {
         card.addEventListener('click', function () { open(card); });
       });
-      document.getElementById('lbClose').addEventListener('click', close);
+      document.getElementById('zvClose').addEventListener('click', close);
       zoomBtn.addEventListener('click', toggleFull);
       prevBtn.addEventListener('click', function () { show(index - 1); });
       nextBtn.addEventListener('click', function () { show(index + 1); });
-      lb.addEventListener('click', function (e) {
-        if (e.target === lb || e.target === stage) close();
+      zv.addEventListener('click', function (e) {
+        if (e.target === zv || e.target === zvBody || e.target === stage) close();
       });
       document.addEventListener('keydown', function (e) {
-        if (!lb.classList.contains('open')) return;
+        if (!zv.classList.contains('open')) return;
         if (e.key === 'Escape') close();
         else if (e.key === 'ArrowLeft') show(index - 1);
         else if (e.key === 'ArrowRight') show(index + 1);
