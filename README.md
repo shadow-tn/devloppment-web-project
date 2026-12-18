@@ -80,6 +80,7 @@ Made by **Mouhamed** (aka shadow), student at ISET de Kélibia.
 
 - GitHub: [@shadow-tn](https://github.com/shadow-tn)
 - Instagram: [@aka____shadow](https://instagram.com/aka____shadow)
+- linkedin: [mouhamed ghaith boukadida](www.linkedin.com/in/mouhamed-ghaith-boukadida-276b38290)
 
 ## Credits
 
